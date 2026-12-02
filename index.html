@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMC VOICE – Your Voice, Our Innovation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { background-color: #0b132b; color: #ffffff; font-family: sans-serif; }
+    .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="p-5 border-b border-gray-800 flex justify-between items-center max-w-4xl mx-auto w-full">
+    <div class="text-left">
+      <h1 class="text-3xl font-bold text-teal-400">CMC VOICE</h1>
+      <p class="text-sm text-gray-400">Chaque problème mérite une solution</p>
+    </div>
+    <button onclick="toggleAdminView()" class="text-xs bg-gray-800 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg border border-gray-700">
+      <i class="fas fa-user-shield mr-1"></i> Admin
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto p-6 w-full">
+    
+    <!-- USER VIEW: Formulaire -->
+    <div id="userSection">
+      <div class="text-center mb-8">
+        <h2 class="text-2xl font-bold mb-2">Projet d'Innovation Entrepreneuriale (PIE)</h2>
+        <p class="text-gray-300 text-sm">Partagez les difficultés que vous rencontrez au sein de la CMC Marrakech pour nous aider à développer des solutions adaptées.</p>
+      </div>
+
+      <form id="pieForm" class="glass-card p-6 rounded-2xl space-y-6">
+        <!-- Section 1: Info Personnelles -->
+        <div>
+          <h3 class="text-lg font-semibold text-teal-300 mb-4 border-b border-gray-700 pb-2">1. Informations Personnelles</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm mb-1">Nom et prénom *</label>
+              <input type="text" id="fullname" required class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-teal-400 outline-none" placeholder="Ex: Ahmed Alami">
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Filière / Spécialité *</label>
+              <select id="specialty" required class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-teal-400 outline-none">
+                <option value="">Sélectionnez votre filière</option>
+                <option value="Développement Digital">Développement Digital</option>
+                <option value="Infrastructure Digitale">Infrastructure Digitale</option>
+                <option value="Gestion des Entreprises">Gestion des Entreprises</option>
+                <option value="Commerce et Marketing">Commerce et Marketing</option>
+                <option value="Gestion Hôtelière">Gestion Hôtelière</option>
+                <option value="Restauration">Restauration</option>
+                <option value="Arts Culinaires">Arts Culinaires</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Le Problème -->
+        <div>
+          <h3 class="text-lg font-semibold text-teal-300 mb-4 border-b border-gray-700 pb-2">2. Identification du Problème</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm mb-1">Titre du problème *</label>
+              <input type="text" id="title" required class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-teal-400 outline-none" placeholder="Ex: Problème de connexion Wi-Fi">
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Catégorie *</label>
+              <select id="category" required class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-teal-400 outline-none">
+                <option value="">Sélectionnez une catégorie</option>
+                <option value="Infrastructure et équipement">Infrastructure et équipement</option>
+                <option value="Enseignement et apprentissage">Enseignement et apprentissage</option>
+                <option value="Administration">Administration</option>
+                <option value="Internet et technologie">Internet et technologie</option>
+                <option value="Transport">Transport</option>
+                <option value="Restauration et cafétéria">Restauration et cafétéria</option>
+                <option value="Vie stagiaire">Vie stagiaire</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm mb-1">Description détaillée *</label>
+              <textarea id="description" rows="4" required class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-white focus:border-teal-400 outline-none" placeholder="Expliquez en détail la difficulté..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 font-bold rounded-lg transition duration-200">
+          Envoyer ma réponse <i class="fas fa-paper-plane ml-2"></i>
+        </button>
+      </form>
+
+      <!-- Success Message -->
+      <div id="successMessage" class="hidden glass-card p-6 rounded-2xl text-center space-y-4 border border-teal-500">
+        <i class="fas fa-check-circle text-5xl text-teal-400"></i>
+        <h3 class="text-2xl font-bold">Merci pour votre contribution !</h3>
+        <p class="text-gray-300">Votre problème a bien été enregistré.</p>
+        <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm text-teal-300">Envoyer une autre réponse</button>
+      </div>
+    </div>
+
+    <!-- ADMIN VIEW: Dashboard -->
+    <div id="adminSection" class="hidden space-y-6">
+      <div class="flex justify-between items-center border-b border-gray-700 pb-4">
+        <div>
+          <h2 class="text-2xl font-bold text-teal-400"><i class="fas fa-user-shield mr-2"></i> Tableau de bord Admin</h2>
+          <p class="text-xs text-gray-400">Gestion des réponses CMC VOICE</p>
+        </div>
+        <div class="flex space-x-2">
+          <button onclick="exportCSV()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 rounded-lg text-xs font-bold">
+            <i class="fas fa-download mr-1"></i> Excel / CSV
+          </button>
+          <button onclick="clearData()" class="px-3 py-2 bg-red-600 hover:bg-red-700 rounded-lg text-xs font-bold">
+            <i class="fas fa-trash mr-1"></i> Effacer Tout
+          </button>
+          <button onclick="toggleAdminView()" class="px-3 py-2 bg-gray-700 hover:bg-gray-600 rounded-lg text-xs">
+            Fermer
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 gap-4">
+        <div class="glass-card p-4 rounded-xl text-center">
+          <span class="text-gray-400 text-xs">Total Réponses</span>
+          <p id="totalCount" class="text-3xl font-bold text-teal-300">0</p>
+        </div>
+        <div class="glass-card p-4 rounded-xl text-center">
+          <span class="text-gray-400 text-xs">Statut Admin</span>
+          <p class="text-3xl font-bold text-emerald-400"><i class="fas fa-check-circle"></i></p>
+        </div>
+      </div>
+
+      <!-- Responses Table -->
+      <div class="glass-card rounded-xl p-4 overflow-x-auto">
+        <table class="w-full text-left text-xs text-gray-300">
+          <thead class="bg-gray-900 text-teal-400 uppercase text-[10px]">
+            <tr>
+              <th class="p-2">Date</th>
+              <th class="p-2">Nom</th>
+              <th class="p-2">Filière</th>
+              <th class="p-2">Titre</th>
+              <th class="p-2">Catégorie</th>
+              <th class="p-2">Description</th>
+            </tr>
+          </thead>
+          <tbody id="responsesTableBody">
+            <!-- Data inserted dynamically -->
+          </tbody>
+        </table>
+        <div id="noDataMsg" class="text-center py-6 text-gray-500 text-sm">
+          Aucune réponse enregistrée pour le moment.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="p-4 text-center text-xs text-gray-500 border-t border-gray-800">
+    CMC VOICE &copy; PIE Initiative - CMC Marrakech
+  </footer>
+
+  <!-- JavaScript Script -->
+  <script>
+    const ADMIN_PASSWORD = "1234"; // تقدر تبدل كلمة السر هنا
+    const form = document.getElementById('pieForm');
+    const successMsg = document.getElementById('successMessage');
+    let isAdminAuthenticated = false;
+
+    // حفظ الإجابة
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const response = {
+        date: new Date().toLocaleString('fr-FR'),
+        fullname: document.getElementById('fullname').value,
+        specialty: document.getElementById('specialty').value,
+        title: document.getElementById('title').value,
+        category: document.getElementById('category').value,
+        description: document.getElementById('description').value
+      };
+
+      let existing = JSON.parse(localStorage.getItem('cmc_responses') || '[]');
+      existing.push(response);
+      localStorage.setItem('cmc_responses', JSON.stringify(existing));
+
+      form.classList.add('hidden');
+      successMsg.classList.remove('hidden');
+    });
+
+    // تبديل الواجهة للأدمن
+    function toggleAdminView() {
+      const userSec = document.getElementById('userSection');
+      const adminSec = document.getElementById('adminSection');
+
+      if (adminSec.classList.contains('hidden')) {
+        if (!isAdminAuthenticated) {
+          const pwd = prompt("Entrez le mot de passe Admin :");
+          if (pwd === ADMIN_PASSWORD) {
+            isAdminAuthenticated = true;
+          } else {
+            alert("Mot de passe incorrect !");
+            return;
+          }
+        }
+        userSec.classList.add('hidden');
+        adminSec.classList.remove('hidden');
+        renderAdminData();
+      } else {
+        adminSec.classList.add('hidden');
+        userSec.classList.remove('hidden');
+      }
+    }
+
+    // عرض بيانات الإجابات فـ Admin
+    function renderAdminData() {
+      const responses = JSON.parse(localStorage.getItem('cmc_responses') || '[]');
+      const tbody = document.getElementById('responsesTableBody');
+      const noData = document.getElementById('noDataMsg');
+      const count = document.getElementById('totalCount');
+
+      count.innerText = responses.length;
+      tbody.innerHTML = '';
+
+      if (responses.length === 0) {
+        noData.classList.remove('hidden');
+      } else {
+        noData.classList.add('hidden');
+        responses.reverse().forEach(res => {
+          const tr = document.createElement('tr');
+          tr.className = "border-b border-gray-800 hover:bg-gray-900/50";
+          tr.innerHTML = `
+            <td class="p-2 whitespace-nowrap text-gray-400">${res.date}</td>
+            <td class="p-2 font-semibold text-white">${res.fullname}</td>
+            <td class="p-2 text-teal-300">${res.specialty}</td>
+            <td class="p-2 font-medium">${res.title}</td>
+            <td class="p-2 text-gray-400">${res.category}</td>
+            <td class="p-2 max-w-xs truncate" title="${res.description}">${res.description}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    // مسح البيانات
+    function clearData() {
+      if (confirm("Voulez-vous vraiment supprimer toutes les réponses ?")) {
+        localStorage.removeItem('cmc_responses');
+        renderAdminData();
+      }
+    }
+
+    // تصدير البيانات إلى ملف CSV / Excel
+    function exportCSV() {
+      const responses = JSON.parse(localStorage.getItem('cmc_responses') || '[]');
+      if (responses.length === 0) {
+        alert("Aucune donnée à exporter.");
+        return;
+      }
+
+      let csv = "Date,Nom,Filière,Titre,Catégorie,Description\n";
+      responses.forEach(r => {
+        csv += `"${r.date}","${r.fullname}","${r.specialty}","${r.title}","${r.category}","${r.description.replace(/"/g, '""')}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "CMC_VOICE_Responses.csv";
+      link.click();
+    }
+  </script>
+</body>
+</html>
