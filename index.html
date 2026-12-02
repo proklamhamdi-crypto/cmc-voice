@@ -91,7 +91,7 @@
         </div>
 
         <!-- Submit Button -->
-        <button type="submit" class="w-full py-3 bg-teal-500 hover:bg-teal-600 font-bold rounded-lg transition duration-200">
+        <button type="submit" id="submitBtn" class="w-full py-3 bg-teal-500 hover:bg-teal-600 font-bold rounded-lg transition duration-200">
           Envoyer ma réponse <i class="fas fa-paper-plane ml-2"></i>
         </button>
       </form>
@@ -169,14 +169,19 @@
 
   <!-- JavaScript Script -->
   <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxPhzHnalfuONuDBaarGVSMZS6tFOXHyHZD2Gbt0idJ2TigJBUni3hOPTZ1oc1_O0yL/exec";
     const ADMIN_PASSWORD = "1234"; // تقدر تبدل كلمة السر هنا
     const form = document.getElementById('pieForm');
     const successMsg = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
     let isAdminAuthenticated = false;
 
-    // حفظ الإجابة
+    // حفظ الإجابة وإرسالها إلى Google Sheet
     form.addEventListener('submit', function(e) {
       e.preventDefault();
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Envoi en cours... <i class="fas fa-spinner fa-spin ml-2"></i>';
 
       const response = {
         date: new Date().toLocaleString('fr-FR'),
@@ -187,12 +192,26 @@
         description: document.getElementById('description').value
       };
 
+      // حفظ نسخة احتياطية محلية
       let existing = JSON.parse(localStorage.getItem('cmc_responses') || '[]');
       existing.push(response);
       localStorage.setItem('cmc_responses', JSON.stringify(existing));
 
-      form.classList.add('hidden');
-      successMsg.classList.remove('hidden');
+      // إرسال البيانات لـ Google Sheets
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(response)
+      })
+      .then(() => {
+        form.classList.add('hidden');
+        successMsg.classList.remove('hidden');
+      })
+      .catch(() => {
+        form.classList.add('hidden');
+        successMsg.classList.remove('hidden');
+      });
     });
 
     // تبديل الواجهة للأدمن
@@ -233,7 +252,7 @@
         noData.classList.remove('hidden');
       } else {
         noData.classList.add('hidden');
-        responses.reverse().forEach(res => {
+        responses.slice().reverse().forEach(res => {
           const tr = document.createElement('tr');
           tr.className = "border-b border-gray-800 hover:bg-gray-900/50";
           tr.innerHTML = `
